@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { readLeadAttribution } from '@/lib/lead-source'
 
 export default function BookEmailGate() {
   const [firstName, setFirstName] = useState('')
@@ -14,7 +15,7 @@ export default function BookEmailGate() {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, firstName }),
+        body: JSON.stringify({ email, firstName, attribution: readLeadAttribution() }),
       })
       if (res.ok) {
         setState('success')
